@@ -50,3 +50,7 @@ stages:
       inputs:
         targetType: 'inline'
         script: 'echo ''Hello world'''
+    - task: PythonScript@0
+      inputs:
+        scriptSource: 'inline'
+        script: 'pip install -r requirements.txt'
