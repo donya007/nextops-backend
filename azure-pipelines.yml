@@ -1,0 +1,16 @@
+pool: vm-agent-pool
+
+stages:
+- stage: BuildStage
+  jobs:
+  - job: BuildJob
+    steps:
+    - task: Bash@3
+      inputs:
+        targetType: 'inline'
+        script: 'sudo apt update -y'
+
+    - task: Bash@3
+      inputs:
+        targetType: 'inline'
+        script: 'sudo apt install -y python3 python3-pip git'
