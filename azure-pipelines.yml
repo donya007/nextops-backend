@@ -47,6 +47,6 @@ stages:
           echo "Prerequisites check completed successfully."
 
     - script: |
-        pip install -r requirements.txt --break-system-packagest
+        pip install -r requirements.txt --break-system-packages
       displayName: 'Install Python Dependencies'
       workingDirectory: '$(Build.SourcesDirectory)'
