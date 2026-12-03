@@ -11,6 +11,37 @@ stages:
         script: 'sudo apt update -y'
 
     - task: Bash@3
+      displayName: 'Check and Install Linux Agent Prerequisites'
       inputs:
         targetType: 'inline'
-        script: 'sudo apt install -y python3 python3-pip git'
+        script: |
+          set -e
+
+          echo "Checking prerequisites for ADO Linux Agent..."
+
+          PACKAGES=(python3 python3-pip git)
+          MISSING=()
+
+          for PACKAGE in "${PACKAGES[@]}"; do
+            if dpkg-query -W -f='${Status}' "$PACKAGE" 2>/dev/null | grep -q "install ok installed"; then
+              echo "[OK] $PACKAGE is installed"
+            else
+              echo "[MISSING] $PACKAGE"
+              MISSING+=("$PACKAGE")
+            fi
+          done
+
+          if [ ${#MISSING[@]} -gt 0 ]; then
+            echo "Installing missing packages..."
+            sudo apt-get update
+            sudo apt-get install -y "${MISSING[@]}"
+          else
+            echo "All required packages are installed."
+          fi
+
+          echo "Verifying installations..."
+          python3 --version
+          pip3 --version
+          git --version
+
+          echo "Prerequisites check completed successfully."
